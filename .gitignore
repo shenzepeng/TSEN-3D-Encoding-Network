@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Data, weights and experiment outputs
+data/*
+!data/README.md
+checkpoints/*
+!checkpoints/README.md
+runs/
+outputs/
+*.pth
+*.pt
+*.onnx
+*.log
+predictions.csv

@@ -1,0 +1,28 @@
+# TSEN base training configuration.
+
+model:
+  in_channels: 3        # channels per view
+  num_classes: 2        # e.g. negative / positive
+  width: 32             # base channel width of the backbone
+  depths: [2, 2, 2, 2]  # residual blocks per stage
+  reduction: 16         # reduction ratio of tri-dimensional encoding gates
+  dropout: 0.2
+
+data:
+  root: ""                  # prepended to relative manifest paths (or pass --data_path)
+  train_manifest: data/train.csv
+  val_manifest: data/val.csv
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+
+train:
+  epochs: 100
+  lr: 0.0003
+  weight_decay: 0.05
+  loss: cross_entropy       # cross_entropy | focal
+  label_smoothing: 0.1
+  amp: true
+  seed: 42
+  monitor: auc              # validation metric used for best-model selection
+  output_dir: runs/tsen_base

@@ -1,0 +1,14 @@
+# TSEN inference / evaluation configuration.
+
+model:
+  in_channels: 3
+  num_classes: 2
+  width: 32
+  depths: [2, 2, 2, 2]
+  reduction: 16
+  dropout: 0.2
+
+data:
+  image_size: 224
+  batch_size: 64
+  num_workers: 4
